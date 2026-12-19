@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politics Ranked | Putting politics in perspective</title>
+<meta name="description" content="Politics Ranked scores the biggest political stories from 1 to 100 and ranks them, so you can see what matters most.">
+<meta property="og:title" content="Politics Ranked">
+<meta property="og:description" content="Every story gets a PR Score from 1 to 100. Then we rank them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://politicsranked.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='30' text-anchor='middle' fill='%23FFD400'%3EPR%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo-black/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo/600.css">
+<style>
+:root{
+  --ink:#000000;
+  --yellow:#FFD400;
+  --white:#FFFFFF;
+  --smoke:#ECECE6;
+  --display:"Archivo Black","Arial Black",Impact,sans-serif;
+  --body:"Archivo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:var(--body);font-size:18px;line-height:1.5;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.on-ink :focus-visible{outline-color:var(--yellow)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;margin:0;letter-spacing:-0.01em}
+p{margin:0}
+[hidden]{display:none!important}
+
+/* top bar: YouTube and Support are always one tap away */
+.bar{background:var(--ink);color:var(--white);position:sticky;top:0;z-index:10}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:18px;white-space:nowrap}
+.mark{display:grid;place-items:center;width:36px;height:36px;background:var(--yellow);color:var(--ink);font-family:var(--display);font-size:15px;flex:none}
+.bar .go{display:flex;gap:8px}
+.pill{font-family:var(--display);font-size:15px;text-decoration:none;padding:10px 14px;border:2px solid var(--yellow);white-space:nowrap}
+.pill.yt{background:var(--yellow);color:var(--ink)}
+.pill.yt:hover{background:var(--white);border-color:var(--white)}
+.pill.sup{color:var(--yellow)}
+.pill.sup:hover{background:var(--yellow);color:var(--ink)}
+@media (max-width:520px){.brand .name{display:none}.pill{font-size:14px;padding:9px 11px}}
+
+/* hero */
+.hero{background:var(--yellow);padding:56px 0 64px}
+.hero h1{font-size:clamp(44px,9.5vw,112px);max-width:11ch}
+.hero .lede{font-size:clamp(19px,2.4vw,24px);max-width:36ch;margin-top:22px;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;font-family:var(--display);font-size:18px;text-decoration:none;padding:16px 24px;border:3px solid var(--ink);background:var(--ink);color:var(--white)}
+.btn:hover{background:var(--white);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--white)}
+
+/* what we do */
+.does{background:var(--ink);color:var(--white);padding:64px 0}
+.does h2{font-size:clamp(30px,5vw,56px);max-width:18ch}
+.does .intro{font-size:20px;max-width:58ch;margin-top:18px;color:#E6E6E6}
+.cadence{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #3a3a3a}
+.cadence li{padding:22px 20px 4px 0;border-right:1px solid #3a3a3a;margin-right:20px}
+.cadence li:last-child{border-right:0;margin-right:0}
+.cadence .big{font-family:var(--display);font-size:clamp(34px,5vw,56px);line-height:1;color:var(--yellow);display:block}
+.cadence .when{font-family:var(--display);font-size:20px;display:block;margin-top:8px}
+.cadence p{color:#D8D8D8;font-size:17px;margin-top:6px;max-width:26ch}
+@media (max-width:720px){.cadence{grid-template-columns:1fr}.cadence li{border-right:0;margin-right:0;border-bottom:1px solid #3a3a3a;padding:20px 0}.cadence li:last-child{border-bottom:0}}
+.latest{margin-top:44px}
+.latest h3{font-size:24px}
+.frame{position:relative;margin-top:14px;aspect-ratio:16/9;max-width:860px;border:3px solid var(--yellow);background:#111}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* sections */
+section{padding:72px 0}
+.sec-h{font-size:clamp(32px,5.4vw,60px);max-width:16ch}
+.sec-p{font-size:20px;max-width:58ch;margin-top:18px}
+
+/* score */
+.scale{display:grid;grid-template-columns:40fr 30fr 30fr;margin-top:36px;border:3px solid var(--ink)}
+.part{padding:20px 18px 22px;border-right:3px solid var(--ink)}
+.part:last-child{border-right:0}
+.part.m{background:var(--yellow)}
+.part.p{background:var(--white)}
+.part.i{background:var(--smoke)}
+.pts{font-family:var(--display);font-size:clamp(40px,6vw,64px);line-height:1}
+.part h3{font-size:22px;margin-top:8px}
+.part p{font-size:17px;margin-top:8px}
+@media (max-width:720px){.scale{grid-template-columns:1fr}.part{border-right:0;border-bottom:3px solid var(--ink)}.part:last-child{border-bottom:0}}
+
+.example{margin-top:40px;background:var(--ink);color:var(--white);padding:24px 22px 26px}
+.example .lead{color:#CFCFCF;font-size:16px}
+.ex-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:8px}
+.ex-head h3{font-size:clamp(22px,3.4vw,32px);max-width:20ch}
+.ex-score{font-family:var(--display);font-size:clamp(48px,8vw,84px);line-height:.9;color:var(--yellow)}
+.track{display:flex;height:18px;margin-top:18px;background:#222}
+.seg.m{background:var(--yellow)}
+.seg.p{background:var(--white)}
+.seg.i{background:repeating-linear-gradient(45deg,var(--yellow) 0 3px,var(--ink) 3px 6px)}
+.ex-why{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:17px}
+.ex-why dt{font-weight:600;color:var(--yellow);white-space:nowrap}
+.ex-why dd{margin:0;color:#EDEDED}
+@media (max-width:560px){.ex-why{grid-template-columns:1fr;gap:2px}.ex-why dt{margin-top:10px}}
+
+.labels{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border-top:3px solid var(--ink)}
+.labels div{padding:18px 18px 0 0}
+.labels strong{font-family:var(--display);font-weight:400;font-size:20px;display:block}
+.labels p{font-size:17px;margin-top:4px;max-width:30ch}
+@media (max-width:720px){.labels{grid-template-columns:1fr}}
+
+/* rules */
+.rules{background:var(--smoke)}
+.rules ul{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.rules li{border-top:3px solid var(--ink);padding:18px 0 22px}
+.rules li strong{font-family:var(--display);font-weight:400;font-size:22px;display:block}
+.rules li span{display:block;margin-top:6px;font-size:17px;max-width:44ch}
+@media (max-width:760px){.rules ul{grid-template-columns:1fr}}
+.fix{margin-top:26px;font-size:18px;max-width:58ch}
+.fix a{font-weight:600}
+
+/* support */
+.support{background:var(--yellow)}
+.support .small{font-size:16px;margin-top:18px;max-width:58ch}
+.soon{font-family:var(--display);font-size:18px;margin-top:28px}
+.tiers{list-style:none;margin:36px 0 0;padding:0;border-bottom:3px solid var(--ink);max-width:860px}
+.tiers li{display:grid;grid-template-columns:190px 1fr;gap:6px 24px;align-items:baseline;border-top:3px solid var(--ink);padding:16px 0 18px}
+.tiers .amt{font-family:var(--display);font-size:clamp(26px,3.6vw,36px);line-height:1}
+.tiers .amt small{display:block;font-family:var(--body);font-weight:600;font-size:15px;margin-top:4px}
+.tiers strong{font-family:var(--display);font-weight:400;font-size:21px;display:block}
+.tiers p{font-size:17px;margin-top:4px;max-width:46ch}
+@media (max-width:600px){.tiers li{grid-template-columns:1fr}}
+.promises{margin-top:26px;display:grid;gap:8px;max-width:58ch}
+.promises p{font-family:var(--display);font-size:19px;line-height:1.2}
+
+footer{background:var(--ink);color:#CFCFCF;padding:30px 0;font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+footer nav a{color:var(--white);font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="bar on-ink">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">PR</span><span class="name">Politics Ranked</span></a>
+    <div class="go">
+      <a class="pill sup" href="#support">Support</a>
+      <a class="pill yt" data-link="youtube" href="#" hidden>View on YouTube</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Putting politics in perspective.</h1>
+      <p class="lede">We score the biggest political stories from 1 to 100 and rank them, so you can see what matters most.</p>
+      <div class="actions">
+        <a class="btn" href="#support">Support this channel</a>
+        <a class="btn ghost" data-link="youtube" href="#" hidden>View on YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="does on-ink" id="about">
+    <div class="wrap">
+      <h2>Who we are and what we do</h2>
+      <p class="intro">Politics Ranked is an independent channel that helps citizens stay educated on what is going on in America and around the world. There is no host and no party. There is a ranking, a score, and the reasons behind it.</p>
+      <ul class="cadence">
+        <li><span class="big">Top 3</span><span class="when">Every day</span><p>The three biggest political stories from the day before.</p></li>
+        <li><span class="big">Top 5</span><span class="when">Every Saturday</span><p>The stories that mattered most that week.</p></li>
+        <li><span class="big">Top 10</span><span class="when">Through the week</span><p>Longer rankings that put the news next to history.</p></li>
+      </ul>
+      <div class="latest" id="latest" hidden>
+        <h3>Latest videos</h3>
+        <div class="frame"><iframe id="latestFrame" title="Latest Politics Ranked videos" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="score">
+    <div class="wrap">
+      <h2 class="sec-h">How the PR Score works</h2>
+      <p class="sec-p">The PR Score is our own 1 to 100 rating, and it means the same thing in every video. Each story earns points in three parts, and the parts add up to the score.</p>
+      <div class="scale">
+        <div class="part m"><div class="pts">40</div><h3>Magnitude</h3><p>How big is it? The people, money and power involved.</p></div>
+        <div class="part p"><div class="pts">30</div><h3>Precedent</h3><p>How rare is it? A first, an only or a record scores high.</p></div>
+        <div class="part i"><div class="pts">30</div><h3>Impact</h3><p>What changes for citizens because it happened?</p></div>
+      </div>
+
+      <div class="example on-ink">
+        <p class="lead">A real example from December 2026</p>
+        <div class="ex-head">
+          <h3>Congress overrides the veto of the Epstein files bill</h3>
+          <div class="ex-score" aria-label="PR Score 89">89</div>
+        </div>
+        <div class="track" role="img" aria-label="Magnitude 39 of 40, Precedent 26 of 30, Impact 24 of 30">
+          <span class="seg m" style="width:39%"></span><span class="seg p" style="width:26%"></span><span class="seg i" style="width:24%"></span>
+        </div>
+        <dl class="ex-why">
+          <dt>Magnitude, 39 of 40</dt><dd>About 99 percent of Congress voted against the president.</dd>
+          <dt>Precedent, 26 of 30</dt><dd>The first override of his second term.</dd>
+          <dt>Impact, 24 of 30</dt><dd>Survivors can now sue to force the files out.</dd>
+        </dl>
+      </div>
+
+      <div class="labels">
+        <div><strong>Confirmed</strong><p>On the record: votes, rulings, filings, or several major outlets.</p></div>
+        <div><strong>Reported</strong><p>Credible reporting that rests on unnamed sources. We say so.</p></div>
+        <div><strong>Alleged</strong><p>A claim that is not proven. We include the denial.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rules" id="rules">
+    <div class="wrap">
+      <h2 class="sec-h">The rules we hold ourselves to</h2>
+      <ul>
+        <li><strong>We score actions, not people.</strong><span>A vote, a veto or a ruling gets a number. A person does not.</span></li>
+        <li><strong>Facts are stated as facts.</strong><span>If something is documented, we do not water it down.</span></li>
+        <li><strong>Opinions are labeled.</strong><span>When it is our view, you will hear the words "our take."</span></li>
+        <li><strong>Mistakes get corrected in public.</strong><span>Corrections are pinned under the video they belong to.</span></li>
+      </ul>
+      <p class="fix" id="fixLine" hidden>Spot an error? Tell us at <a id="fixMail" href="#"></a> and we will check it.</p>
+    </div>
+  </section>
+
+  <section class="support" id="support">
+    <div class="wrap">
+      <h2 class="sec-h">Help keep it independent</h2>
+      <p class="sec-p">Politics Ranked has no party and no sponsor telling it what to say. If the rankings help you make sense of the news, you can chip in to keep them coming.</p>
+      <ul class="tiers">
+        <li><div class="amt">Any amount</div><div><strong>Supporter</strong><p>A one time tip. It keeps the rankings coming. No strings.</p></div></li>
+        <li><div class="amt">$5<small>a month</small></div><div><strong>Member</strong><p>Vote in the monthly members poll. The winning topic becomes an upcoming Top 10.</p></div></li>
+        <li><div class="amt">$15<small>a month</small></div><div><strong>Insider</strong><p>Everything members get, plus The Cut List each month: the stories that just missed our rankings, and why.</p></div></li>
+        <li><div class="amt">$25</div><div><strong>Pitch a ranking</strong><p>Send us a Top 10 idea. You get a yes or no, with the reason, within two weeks.</p></div></li>
+        <li><div class="amt">$50</div><div><strong>Request a score</strong><p>Pick a real political event, past or present. We score it and publish the breakdown for everyone within two weeks. You pick the event. We decide the score.</p></div></li>
+        <li><div class="amt">$100</div><div><strong>Fund a video</strong><p>Choose the topic of a long ranking, with our approval. You see it a day early and get one round of input, which we have to approve. We decide the order and the scores.</p></div></li>
+      </ul>
+      <div class="promises">
+        <p>Support is anonymous by default. We only name you if you ask us to.</p>
+        <p>Support never buys a place on a list or a score.</p>
+      </div>
+      <div class="actions" id="supportActions" hidden>
+        <a class="btn" id="supportBtn" href="#">Support Politics Ranked</a>
+        <a class="btn ghost" data-link="youtube" href="#" hidden>Subscribe on YouTube</a>
+      </div>
+      <p class="soon" id="supportSoon">The support page opens soon.</p>
+      <p class="small">Contributions are not tax deductible. They pay for research, narration and production. Anyone can suggest a topic for free in the comments, and subscribing on YouTube helps just as much.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Politics Ranked, 2026</span>
+    <nav aria-label="Other places to watch" id="places"></nav>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   EDIT HERE, ONE TIME. Nothing else on the page needs upkeep.
+   Leave a link as "" and its button stays hidden.
+   ============================================================ */
+const LINKS = {
+  youtube:   "https://www.youtube.com/@politicsranked",
+  channelId: "UCjYHka1LSTdyluaHwTR2oNQ",   // powers the "Latest videos" player. Set to "" to remove the player.
+  support:   "https://ko-fi.com/politicsranked",   // Ko-fi, Patreon or Buy Me a Coffee page
+  email:     "",   // for example corrections@politicsranked.com
+  tiktok:    "",
+  facebook:  "",
+  instagram: "https://www.instagram.com/politicsranked",
+  x:         "https://x.com/politicsranked",
+  threads:   "https://www.threads.net/@politicsranked"
+};
+/* ======================= END OF EDIT AREA ======================= */
+
+(function(){
+  const $ = id => document.getElementById(id);
+
+  if (LINKS.youtube) {
+    document.querySelectorAll('[data-link="youtube"]').forEach(a => { a.href = LINKS.youtube; a.rel = "noopener"; a.hidden = false; });
+  }
+  if (/^UC[\w-]{20,}$/.test(LINKS.channelId)) {
+    $("latestFrame").src = "https://www.youtube.com/embed/videoseries?list=UU" + LINKS.channelId.slice(2);
+    $("latest").hidden = false;
+  }
+  if (LINKS.support) {
+    $("supportBtn").href = LINKS.support; $("supportBtn").rel = "noopener";
+    document.querySelectorAll('a[href="#support"]').forEach(a => { a.href = LINKS.support; a.rel = "noopener"; });
+    $("supportActions").hidden = false;
+    $("supportSoon").hidden = true;
+  }
+  if (LINKS.email) {
+    $("fixMail").href = "mailto:" + LINKS.email;
+    $("fixMail").textContent = LINKS.email;
+    $("fixLine").hidden = false;
+  }
+  const names = {tiktok:"TikTok", facebook:"Facebook", instagram:"Instagram", x:"X", threads:"Threads"};
+  Object.keys(names).forEach(k => {
+    if (!LINKS[k]) return;
+    const a = document.createElement("a");
+    a.href = LINKS[k]; a.textContent = names[k]; a.rel = "noopener";
+    $("places").appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>
